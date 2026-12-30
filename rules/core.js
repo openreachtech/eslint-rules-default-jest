@@ -108,6 +108,7 @@ export default {
       {
         maxSize: 12,
         inlineMaxSize: 6,
+        allowedSnapshots: {},
       },
     ],
     'jest/no-mocks-import': [
