@@ -13,6 +13,8 @@
 
 プラグインで deprecated となったルールは、エクスポートされるルールセットに含めません。それらのディフォルトオプションは `rules/deprecated.js` に記録し、`deprecated` としてエクスポートします。現在のプラグインに deprecated ルールはないため、エクスポートされるルールセットはプラグインの全ルールを含みます。2 つのルールセットを合わせると、常にプラグインの全ルールを網羅します。
 
+`jest/no-error-equal` と `jest/no-unnecessary-assertion` と `jest/valid-expect-with-promise` は型情報を必要とします。型情報がないと ESLint がエラーで停止するため `off` にしています。`typescript-eslint` の型情報を使って検査するファイルでは有効にしてください。
+
 此のパッケージは、Flat Config 専用です。
 
 ## Usage
