@@ -1,13 +1,13 @@
 # eslint-rules-default-jest
 
-## Language
+此のパッケージは ESLint の Jest plugin の全ルールをディフォルトオプションと共に提供します。
+
+## 言語
 
 * [English](./README.md)
 * [日本語](./README.ja.md)
 
-## Overview
-
-此のパッケージは、ESLint Jest plugin の全ルールを明示されたディフォルトオプションと共に提供します。
+## 概要
 
 他の ESLint 構成リポジトリの基本ルールセットとして使用すると、すべてのルールが機能します。無効にしたいルールは、各ルールを明示的にオフにする必要があります。
 
@@ -17,11 +17,9 @@
 
 此のパッケージは、Flat Config 専用です。
 
-## Usage
+## インストール
 
-### Installing
-
-ESLint v10 以降と一緒に此のパッケージをインストールします。
+ESLint v10 以降が必要です。
 
 ```sh
 npm install --save-dev \
@@ -29,47 +27,13 @@ npm install --save-dev \
   @openreachtech/eslint-rules-default-jest
 ```
 
-### Configuring
+ES モジュール（`"type": "module"`）です。ESM の `import` 構文でインポートしてください。
 
-`eslint.config.js` ファイルに、`@openreachtech/eslint-rules-default-jest` をインポートし、それを使用するためのすべてのルールを含めます。
+## 使い方
 
-```js
-// eslint.config.js
-import jestPlugin from '@openreachtech/eslint-rules-default-jest'
+### 設定
 
-export default [
-  {
-    ...jestPlugin,
-
-    rules: {
-      ...jestPlugin.rules,
-
-      'jest/consistent-test-it': [
-        'error',
-        {
-          fn: 'test',
-          withinDescribe: 'test', // 'it'
-        },
-      ],
-      'jest/prefer-lowercase-title': [
-        'error',
-        {
-          ignore: [],
-          allowedPrefixes: [],
-          ignoreTopLevelDescribe: true, // false
-          ignoreTodos: false,
-        },
-      ],
-
-      ...
-    },
-  },
-]
-```
-
-## Track of Changes with Line Comments
-
-各 ESLint Config パッケージでディフォルトの値を上書きする時は、ディフォルトの値をラインコメントで残しておく方法がお薦めです。
+`eslint.config.js` ファイルで `@openreachtech/eslint-rules-default-jest` をインポートしルールセットを展開して変更するルールを上書きします。
 
 ```js
 // eslint.config.js
@@ -98,35 +62,41 @@ export default [
           ignoreTodos: false,
         },
       ],
-
-      ...
     },
   },
 ]
 ```
 
-## License
+### 行コメントでの変更の記録
 
-このプロジェクトは Apache License 2.0 に基づいてリリースされています。
+各 ESLint Config パッケージでディフォルトの値を上書きする時は上の例で `✅` を付けた箇所のようにディフォルトの値をラインコメントで残しておく方法がお薦めです。
 
-此方をご覧ください → [LICENSE](./LICENSE)
+## コントリビューション
 
-## Contributing
-
-バグレポート、機能リクエスト、ルールセットの貢献を歓迎します。
+バグレポートや機能リクエストおよびルールセットの貢献を歓迎します。
 
 GitHub Issues または Pull Request を通じてお気軽にご提案ください。
 
-私たちはユーザーの期待に応えるよう活動しており、貢献を高く評価します。
+私たちはユーザーの期待に応えるよう活動していて貢献を高く評価します。
 
 ```sh
-% git clone https://github.com/openreachtech/eslint-rules-default-jest.git
-% cd eslint-rules-default-jest
-% npm install
-% npm run lint
-% npm test
+git clone https://github.com/openreachtech/eslint-rules-default-jest.git
+cd eslint-rules-default-jest
+npm install
+npm run lint
+npm test
 ```
 
-## Authors
+## ライセンス
 
-* [Open Reach Tech株式会社](https://openreach.tech)
+本プロジェクトは Apache License 2.0 で公開されています。
+
+詳細は [LICENSE ファイル](./LICENSE) を参照してください。
+
+## 開発者
+
+[Open Reach Tech Inc.](https://openreach.tech)
+
+## 著作権
+
+© 2024 Open Reach Tech Inc.
