@@ -33,13 +33,11 @@ describe('rule coverage', () => {
       { id: 'no-conditional-in-test', expected: 'jest/no-conditional-in-test' },
       { id: 'no-confusing-set-timeout', expected: 'jest/no-confusing-set-timeout' },
       { id: 'no-duplicate-hooks', expected: 'jest/no-duplicate-hooks' },
-      { id: 'no-error-equal', expected: 'jest/no-error-equal' },
       { id: 'no-hooks', expected: 'jest/no-hooks' },
       { id: 'no-large-snapshots', expected: 'jest/no-large-snapshots' },
       { id: 'no-restricted-jest-methods', expected: 'jest/no-restricted-jest-methods' },
       { id: 'no-restricted-matchers', expected: 'jest/no-restricted-matchers' },
       { id: 'no-test-return-statement', expected: 'jest/no-test-return-statement' },
-      { id: 'no-unnecessary-assertion', expected: 'jest/no-unnecessary-assertion' },
       { id: 'no-unneeded-async-expect-function', expected: 'jest/no-unneeded-async-expect-function' },
       { id: 'no-untyped-mock-factory', expected: 'jest/no-untyped-mock-factory' },
       { id: 'padding-around-after-all-blocks', expected: 'jest/padding-around-after-all-blocks' },
@@ -77,12 +75,17 @@ describe('rule coverage', () => {
       { id: 'require-to-throw-message', expected: 'jest/require-to-throw-message' },
       { id: 'require-top-level-describe', expected: 'jest/require-top-level-describe' },
       { id: 'unbound-method', expected: 'jest/unbound-method' },
-      { id: 'valid-expect-with-promise', expected: 'jest/valid-expect-with-promise' },
       { id: 'valid-mock-module-path', expected: 'jest/valid-mock-module-path' },
     ]
 
+    const typeAwareCases = [
+      { id: 'no-error-equal', expected: 'jest/no-error-equal' },
+      { id: 'no-unnecessary-assertion', expected: 'jest/no-unnecessary-assertion' },
+      { id: 'valid-expect-with-promise', expected: 'jest/valid-expect-with-promise' },
+    ]
+
     describe('should prefix each id with the plugin namespace', () => {
-      test.each(cases)('id: $id', ({ id, expected }) => {
+      test.each([...cases, ...typeAwareCases])('id: $id', ({ id, expected }) => {
         const received = `jest/${id}`
 
         expect(received)
@@ -102,8 +105,24 @@ describe('rule coverage', () => {
       })
     })
 
+    describe('should declare each type-aware rule of the plugin as off', () => {
+      test.each(typeAwareCases)('id: $id', ({ id, expected }) => {
+        expect(jestPlugin.rules)
+          .toHaveProperty(id)
+        expect(core.rules)
+          .toHaveProperty(expected, expect.any(Array))
+        expect(core.rules)
+          .toHaveProperty([expected, 0], 'off')
+      })
+    })
+
     test('should have a case for each declared rule', () => {
-      const received = extractUniqueIds({ values: cases })
+      const received = extractUniqueIds({
+        values: [
+          ...cases,
+          ...typeAwareCases,
+        ],
+      })
 
       expect(received)
         .toHaveLength(Object.keys(core.rules).length)
