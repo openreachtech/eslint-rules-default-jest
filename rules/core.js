@@ -315,8 +315,15 @@ export default {
         maxArgs: 1,
       },
     ],
+
+    /*
+     * NOTE: Off by default, because the rule depends on a specific parser.
+     * It needs type information of typescript-eslint,
+     * and ESLint stops with an error where it runs without that.
+     * Turn it on where the files are linted with that information.
+     */
     'jest/valid-expect-with-promise': [
-      'error',
+      'off', // 'error'
       {
         checkThenables: false,
       },
