@@ -66,8 +66,15 @@ export default {
     'jest/no-duplicate-hooks': [
       'error',
     ],
+
+    /*
+     * NOTE: Off by default, because the rule depends on a specific parser.
+     * It needs type information of typescript-eslint,
+     * and ESLint stops with an error where it runs without that.
+     * Turn it on where the files are linted with that information.
+     */
     'jest/no-error-equal': [
-      'error',
+      'off', // 'error'
     ],
     'jest/no-export': [
       'error',
@@ -77,9 +84,15 @@ export default {
     ],
     'jest/no-hooks': [
       'error',
-      {
-        allow: [],
-      },
+
+      /*
+       * NOTE: Commented out because ESLint rejects the default of allow:.
+       * The schema of the rule requires at least one hook name,
+       * so an empty array stops ESLint with an error.
+       */
+      // {
+      //   allow: [],
+      // },
     ],
     'jest/no-identical-title': [
       'error',
@@ -120,8 +133,15 @@ export default {
     'jest/no-test-return-statement': [
       'error',
     ],
+
+    /*
+     * NOTE: Off by default, because the rule depends on a specific parser.
+     * It needs type information of typescript-eslint,
+     * and ESLint stops with an error where it runs without that.
+     * Turn it on where the files are linted with that information.
+     */
     'jest/no-unnecessary-assertion': [
-      'error',
+      'off', // 'error'
     ],
     'jest/no-unneeded-async-expect-function': [
       'error',
@@ -295,8 +315,15 @@ export default {
         maxArgs: 1,
       },
     ],
+
+    /*
+     * NOTE: Off by default, because the rule depends on a specific parser.
+     * It needs type information of typescript-eslint,
+     * and ESLint stops with an error where it runs without that.
+     * Turn it on where the files are linted with that information.
+     */
     'jest/valid-expect-with-promise': [
-      'error',
+      'off', // 'error'
       {
         checkThenables: false,
       },

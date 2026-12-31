@@ -17,6 +17,11 @@ options are documented in `rules/deprecated.js` and exported as `deprecated` ins
 The plugin carries no deprecated rule at present, so the exported ruleset holds every
 rule of it. The two rulesets together always cover the whole plugin.
 
+Three rules need type information: `jest/no-error-equal`, `jest/no-unnecessary-assertion`
+and `jest/valid-expect-with-promise`. ESLint stops with an error where they run without it,
+so they are turned off. Turn them on for files linted with type information of
+`typescript-eslint`.
+
 This package is only for Flat Config.
 
 ## Usage
