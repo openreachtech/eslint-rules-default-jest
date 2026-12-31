@@ -77,9 +77,15 @@ export default {
     ],
     'jest/no-hooks': [
       'error',
-      {
-        allow: [],
-      },
+
+      /*
+       * NOTE: Commented out because ESLint rejects the default of allow:.
+       * The schema of the rule requires at least one hook name,
+       * so an empty array stops ESLint with an error.
+       */
+      // {
+      //   allow: [],
+      // },
     ],
     'jest/no-identical-title': [
       'error',
