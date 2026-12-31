@@ -66,8 +66,15 @@ export default {
     'jest/no-duplicate-hooks': [
       'error',
     ],
+
+    /*
+     * NOTE: Off by default, because the rule depends on a specific parser.
+     * It needs type information of typescript-eslint,
+     * and ESLint stops with an error where it runs without that.
+     * Turn it on where the files are linted with that information.
+     */
     'jest/no-error-equal': [
-      'error',
+      'off', // 'error'
     ],
     'jest/no-export': [
       'error',
