@@ -108,6 +108,7 @@ export default {
       {
         maxSize: 12,
         inlineMaxSize: 6,
+        allowedSnapshots: {},
       },
     ],
     'jest/no-mocks-import': [
@@ -291,7 +292,7 @@ export default {
       //   ignoreStatic: false,
       // },
       /*
-       * The schema of this rule comes from @typescript-eslint/eslint-plugin.
+       * NOTE: The schema of this rule comes from @typescript-eslint/eslint-plugin.
        * Without that plugin installed it falls back to an empty schema, which
        * rejects any option. Therefore, we cannot give the default explicitly
        * here.
@@ -338,6 +339,13 @@ export default {
           '.jsx',
           '.json',
         ],
+        moduleNameMapper: {},
+
+        /*
+         * NOTE: Commented out because the default is the working directory of ESLint,
+         * which no fixed value can stand for.
+         */
+        // rootDir: '<absolute path of the project>',
       },
     ],
     'jest/valid-title': [

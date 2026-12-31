@@ -85,7 +85,14 @@ describe('rule coverage', () => {
     ]
 
     describe('should prefix each id with the plugin namespace', () => {
-      test.each([...cases, ...typeAwareCases])('id: $id', ({ id, expected }) => {
+      test.each(cases)('id: $id', ({ id, expected }) => {
+        const received = `jest/${id}`
+
+        expect(received)
+          .toBe(expected)
+      })
+
+      test.each(typeAwareCases)('id: $id', ({ id, expected }) => {
         const received = `jest/${id}`
 
         expect(received)
@@ -116,28 +123,49 @@ describe('rule coverage', () => {
       })
     })
 
-    test('should have a case for each declared rule', () => {
-      const received = extractUniqueIds({
-        values: [
-          ...cases,
-          ...typeAwareCases,
-        ],
+    describe('should have a case for each declared rule', () => {
+      test('with the ids of the cases', () => {
+        const received = extractUniqueIds({ values: cases })
+
+        expect(received)
+          .toHaveLength(68)
       })
 
-      expect(received)
-        .toHaveLength(Object.keys(core.rules).length)
+      test('with the ids of the type-aware cases', () => {
+        const received = extractUniqueIds({ values: typeAwareCases })
+
+        expect(received)
+          .toHaveLength(3)
+      })
+    })
+
+    describe('should declare the expected number of rules', () => {
+      test('with the core rules', () => {
+        const received = Object.keys(core.rules)
+
+        expect(received)
+          .toHaveLength(71)
+      })
+    })
+  })
+
+  describe('deprecated rules', () => {
+    describe('should declare the expected number of rules', () => {
+      test('with the deprecated rules', () => {
+        const received = Object.keys(deprecated.rules)
+
+        expect(received)
+          .toHaveLength(0)
+      })
     })
   })
 
   describe('plugin rules', () => {
     test('should have no rule left undeclared', () => {
-      const expected = Object.keys(core.rules).length
-        + Object.keys(deprecated.rules).length
-
       const received = Object.keys(jestPlugin.rules)
 
       expect(received)
-        .toHaveLength(expected)
+        .toHaveLength(71)
     })
   })
 })
