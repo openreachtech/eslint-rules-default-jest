@@ -85,7 +85,14 @@ describe('rule coverage', () => {
     ]
 
     describe('should prefix each id with the plugin namespace', () => {
-      test.each([...cases, ...typeAwareCases])('id: $id', ({ id, expected }) => {
+      test.each(cases)('id: $id', ({ id, expected }) => {
+        const received = `jest/${id}`
+
+        expect(received)
+          .toBe(expected)
+      })
+
+      test.each(typeAwareCases)('id: $id', ({ id, expected }) => {
         const received = `jest/${id}`
 
         expect(received)
