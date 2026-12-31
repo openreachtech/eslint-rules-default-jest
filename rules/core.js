@@ -108,6 +108,7 @@ export default {
       {
         maxSize: 12,
         inlineMaxSize: 6,
+        allowedSnapshots: {},
       },
     ],
     'jest/no-mocks-import': [
@@ -338,6 +339,13 @@ export default {
           '.jsx',
           '.json',
         ],
+        moduleNameMapper: {},
+
+        /*
+         * NOTE: Commented out because the default is the working directory of ESLint,
+         * which no fixed value can stand for.
+         */
+        // rootDir: '<absolute path of the project>',
       },
     ],
     'jest/valid-title': [
