@@ -1,12 +1,12 @@
 import jestPlugin from 'eslint-plugin-jest'
 
-const jestFlatConfigRecommended = jestPlugin.configs['flat/recommended']
+const jestFlatConfigAll = jestPlugin.configs['flat/all']
 
 export default {
-  ...jestFlatConfigRecommended,
+  ...jestFlatConfigAll,
 
   rules: {
-    ...jestFlatConfigRecommended.rules,
+    ...jestFlatConfigAll.rules,
 
     'jest/consistent-test-it': [
       'error',
